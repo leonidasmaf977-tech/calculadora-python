@@ -6,7 +6,11 @@ def solicitar_numeros():
         if entrada == "fim":
             return numeros
         else:
-            numeros.append(int(entrada))
+            try:
+                numeros.append(int(entrada))
+            except ValueError:
+                print("Entrada inválida. Por favor, digite um número ou 'fim' para calcular.\n")
+
 
 
 def solicitar_operacao():
@@ -18,12 +22,14 @@ def solicitar_operacao():
         print("| 4 | Divisão        |")
         print("| 5 | Potenciação    |")
         print("| 6 | Radiciação     |")
+        print("| 7 | Logarítmo       |")
+        print("| 8 | Fatorial        |")
         print("+---+----------------+")
         operacao = input("Sua escolha: ")
-        if operacao in ["1", "2", "3", "4","5","6"]:
+        if operacao in ["1", "2", "3", "4","5","6","7","8"]:
             return operacao
         else:
-            print("Opção inválida! Escolha 1, 2, 3,4, 5 ou 6.\n")
+            print("Opção inválida! Escolha 1, 2, 3,4, 5, 6,7 ou 8.\n")
 
 
 def calcular(numeros, operacao):
@@ -58,7 +64,12 @@ def calcular(numeros, operacao):
     elif operacao == "6":
         print(f"\nRadiciando: {numeros}")
         resultado = math.sqrt(numeros[0])
-        
+    elif operacao == "7":
+        print(f"\nLogaritimando: {numeros}")
+        resultado = math.log10(numeros[0])
+    elif operacao == "8":
+        print(f"\nFatorializando: {numeros}")
+        resultado = math.factorial(numeros[0])  
     print(f"Resultado: {resultado}")
 
 while True:
