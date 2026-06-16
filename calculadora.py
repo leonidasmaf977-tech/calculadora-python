@@ -1,7 +1,12 @@
+import math
 def solicitar_numeros():
-    numero1 = int(input("Digite o primeiro número: "))
-    numero2 = int(input("Digite o segundo número: "))
-    return numero1, numero2
+    numeros = []
+    while True:
+        entrada = input("Digite um número (ou 'fim' para calcular): ")
+        if entrada == "fim":
+            return numeros
+        else:
+            numeros.append(int(entrada))
 
 
 def solicitar_operacao():
@@ -11,33 +16,56 @@ def solicitar_operacao():
         print("| 2 | Subtração      |")
         print("| 3 | Multiplicação  |")
         print("| 4 | Divisão        |")
+        print("| 5 | Potenciação    |")
+        print("| 6 | Radiciação     |")
         print("+---+----------------+")
         operacao = input("Sua escolha: ")
-        if operacao in ["1", "2", "3", "4"]:
+        if operacao in ["1", "2", "3", "4","5","6"]:
             return operacao
         else:
-            print("Opção inválida! Escolha 1, 2, 3 ou 4.\n")
+            print("Opção inválida! Escolha 1, 2, 3,4, 5 ou 6.\n")
 
 
-def calcular(numero1, numero2, operacao):
+def calcular(numeros, operacao):
     if operacao == "1":
-        resultado = numero1 + numero2
-        print(f"Resultado: {numero1} + {numero2} = {resultado}")
+        print(f"\nSomando: {numeros}")
+
+        resultado = sum(numeros)
     elif operacao == "2":
-        resultado = numero1 - numero2
-        print(f"Resultado: {numero1} - {numero2} = {resultado}")
+        print(f"\nSubtraindo: {numeros}")
+        resultado = numeros[0]
+        for n in numeros[1:]:
+            resultado -= n
     elif operacao == "3":
-        resultado = numero1 * numero2
-        print(f"Resultado: {numero1} * {numero2} = {resultado}")
+        print(f"\nMultiplicando: {numeros}")
+        resultado = numeros[0]
+        for n in numeros[1:]:
+            resultado *= n
     elif operacao == "4":
-        if numero2 == 0:
+        print(f"\nDividindo: {numeros}")
+        if 0 in numeros[1:]:
             print("Erro: não é possível dividir por zero!")
+            return
         else:
-            resultado = numero1 / numero2
-            print(f"Resultado: {numero1} / {numero2} = {resultado}")
+            resultado = numeros[0]
+            for n in numeros[1:]:
+                resultado /= n
+    elif operacao == "5":
+        print(f"\nPotenciando: {numeros}")
+        resultado = numeros[0]
+        for n in numeros[1:]:
+            resultado **= n
+    elif operacao == "6":
+        print(f"\nRadiciando: {numeros}")
+        resultado = math.sqrt(numeros[0])
+        
+    print(f"Resultado: {resultado}")
 
-
-# Chamando as funções
-numero1, numero2 = solicitar_numeros()
-operacao = solicitar_operacao()
-calcular(numero1, numero2, operacao)
+while True:
+    numeros = solicitar_numeros()
+    operacao = solicitar_operacao()
+    calcular(numeros, operacao)
+    repetir = input("\nDeseja realizar outra operação? (s/n): ")
+    if  repetir== "n":
+        print("Encerrando a calculadora. Até mais!")
+        break
